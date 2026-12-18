@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — an open-hand card duel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx" width="1280" height="720"></canvas>
+
+  <!-- ===================== TITLE ===================== -->
+  <section id="screen-title" class="screen">
+    <div class="title-embers" aria-hidden="true"></div>
+    <h1 class="game-name">EMBERFALL<span>DUEL</span></h1>
+    <p class="tagline">An open-hand card duel. You see every card your rival holds —<br>
+    and exactly what they mean to play. Read it. Counter it. Burn them down.</p>
+    <div class="ladder" id="ladder"></div>
+    <button id="btn-start" class="big-btn">⚔&nbsp; Begin the duel</button>
+    <div class="title-keys">
+      <span><kbd>1</kbd>–<kbd>7</kbd> play a card</span>
+      <span><kbd>Space</kbd> end turn</span>
+      <span><kbd>H</kbd> help</span>
+      <span><kbd>M</kbd> mute</span>
+    </div>
+  </section>
+
+  <!-- ===================== BATTLE ===================== -->
+  <section id="screen-battle" class="screen hidden">
+    <header id="foe-bar" class="duelist foe">
+      <div class="portrait" id="foe-portrait">♞</div>
+      <div class="duelist-main">
+        <div class="duelist-name"><span id="foe-name">Rival</span>
+          <span id="foe-title" class="duelist-title"></span></div>
+        <div class="life-track"><div id="foe-life-fill" class="life-fill foe-fill"></div>
+          <span id="foe-life-text" class="life-text"></span></div>
+      </div>
+      <div class="badges" id="foe-badges"></div>
+      <div id="intent" class="intent" title="What your rival will play next"></div>
+      <div class="pile-counts" id="foe-piles"></div>
+    </header>
+
+    <div id="foe-hand" class="hand foe-hand" aria-label="Opponent hand (open)"></div>
+
+    <div id="table-mid">
+      <div id="combo-meter" class="combo-meter"></div>
+      <div id="log" class="log" aria-live="polite"></div>
+      <div id="turn-banner" class="turn-banner"></div>
+    </div>
+
+    <div id="hero-bar" class="duelist hero">
+      <div class="portrait hero-portrait">♜</div>
+      <div class="duelist-main">
+        <div class="duelist-name">You <span class="duelist-title">the Ember duellist</span></div>
+        <div class="life-track"><div id="hero-life-fill" class="life-fill hero-fill"></div>
+          <span id="hero-life-text" class="life-text"></span></div>
+      </div>
+      <div class="badges" id="hero-badges"></div>
+      <div id="energy" class="energy" title="Energy — spent to play cards"></div>
+      <div class="pile-counts" id="hero-piles"></div>
+      <div id="score" class="score"></div>
+      <button id="btn-end" class="end-btn">End turn ⏎</button>
+    </div>
+
+    <div id="hero-hand" class="hand hero-hand" aria-label="Your hand"></div>
+  </section>
+
+  <!-- ===================== END / INTERSTITIAL ===================== -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-art" class="end-art">♛</div>
+    <h2 id="end-title" class="end-title">Victory</h2>
+    <p id="end-text" class="end-text"></p>
+    <div id="end-stats" class="end-stats"></div>
+    <button id="btn-again" class="big-btn">Play again</button>
+  </section>
+
+  <!-- ===================== HELP ===================== -->
+  <div id="help" class="help hidden" role="dialog" aria-label="How to play">
+    <h3>How to duel</h3>
+    <ul>
+      <li><b>Open hands:</b> your rival's cards lie face-up. The glowing ones are
+        their <b>intent</b> — what they will play when you end your turn.</li>
+      <li><b>Energy:</b> you gain 3 each turn. Cards cost the number in their corner.
+        Click a card, or press <kbd>1</kbd>–<kbd>7</kbd>. <kbd>Space</kbd> ends your turn.</li>
+      <li><b>Block</b> 🛡 absorbs damage, then fades at the start of your next turn.</li>
+      <li><b>Burn</b> 🔥 and <b>Poison</b> ☠ tick for their stacks each turn.
+        <i>Fan the Flames</i> and <i>Venom Bloom</i> cash stacks in for burst damage.</li>
+      <li><b>Resonance:</b> play two cards of one faction (▲ Ember, ● Tide, ◆ Thorn,
+        ■ Gloom) in a turn and the second hits harder. Three cards in a turn
+        triggers a <b>Combo</b>: +4 damage and draw a card.</li>
+      <li>Beat all three rivals. You recover 8 life between duels.</li>
+    </ul>
+    <button id="btn-help-close" class="big-btn small">Close (H)</button>
+  </div>
+
+  <button id="btn-help" class="corner-btn" title="Help (H)">?</button>
+  <button id="btn-mute" class="corner-btn mute" title="Mute (M)">♪</button>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
